@@ -167,6 +167,66 @@ suite('association: 仕様の代表例', () => {
       []
     );
   });
+
+  test('テスト用の補助ファイルは、.tsx/.jsx もテスト用の JSX のアイコンになる', () => {
+    const files = associations(FILES);
+    const keys = ['mock', 'mocks', 'fixture', 'fixtures', 'stub', 'fake', 'e2e'].flatMap((kind) => [
+      '*.' + kind + '.tsx',
+      '*.' + kind + '.jsx',
+    ]);
+    assert.deepStrictEqual(
+      keys.filter((key) => files[key] !== 'test-jsx'),
+      []
+    );
+  });
+
+  test('ツールが作るキャッシュや作業用のフォルダは temp のアイコンになる', () => {
+    const folders = associations(FOLDERS);
+    const names = ['.ruff_cache', '.mypy_cache', '.wrangler', '.nx', '.vinxi', '.playwright-mcp'];
+    assert.deepStrictEqual(
+      names.filter((name) => folders[name] !== 'temp'),
+      []
+    );
+  });
+
+  test('テストの出力のフォルダは coverage のアイコンになる', () => {
+    const folders = associations(FOLDERS);
+    const names = ['playwright-report', 'test-results', 'htmlcov'];
+    assert.deepStrictEqual(
+      names.filter((name) => folders[name] !== 'coverage'),
+      []
+    );
+  });
+
+  test('設計の記録や手順書のフォルダは docs のアイコンになる', () => {
+    const folders = associations(FOLDERS);
+    const names = ['adr', 'adrs', 'rfc', 'rfcs', 'runbooks'];
+    assert.deepStrictEqual(
+      names.filter((name) => folders[name] !== 'docs'),
+      []
+    );
+  });
+
+  test('DuckDB と Elasticsearch は database のアイコンになる', () => {
+    const folders = associations(FOLDERS);
+    assert.strictEqual(folders['duckdb'], 'database');
+    assert.strictEqual(folders['elasticsearch'], 'database');
+    assert.strictEqual(associations(FILES)['*.duckdb'], 'database');
+  });
+
+  test('.geminiignore は gemini-ai のアイコンになる', () => {
+    assert.strictEqual(associations(FILES)['.geminiignore'], 'gemini-ai');
+  });
+
+  test('Windows のアプリパッケージは installation のアイコンになる', () => {
+    const files = associations(FILES);
+    assert.strictEqual(files['*.msix'], 'installation');
+    assert.strictEqual(files['*.appx'], 'installation');
+  });
+
+  test('macOS のショートカット *.webloc は url のアイコンになる', () => {
+    assert.strictEqual(associations(FILES)['*.webloc'], 'url');
+  });
 });
 
 suite('色違いの専用アイコン: 仕様の代表例', () => {
