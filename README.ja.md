@@ -33,12 +33,14 @@
 | `error` | `exceptions`, `exception` |
 | `log` | `logger`, `loggers` |
 | `connection` | `sockets`, `socket`, `websocket`, `websockets` |
-| `database` | `datasets`, `dataset`, `postgres`, `postgresql`, `mysql`, `mariadb`, `sqlite`, `mongodb`, `mongo`, `mssql`, `sqlserver`, `csv` |
+| `database` | `datasets`, `dataset`, `postgres`, `postgresql`, `mysql`, `mariadb`, `sqlite`, `mongodb`, `mongo`, `mssql`, `sqlserver`, `duckdb`, `elasticsearch`, `csv` |
 | `migrations` | `alembic` |
 | `base` | `foundation` |
 | `views` | `popup` |
-| `temp` | `.wxt`, `.browser-profile` |
+| `temp` | `.wxt`, `.browser-profile`, `.ruff_cache`, `.mypy_cache`, `.wrangler`, `.nx`, `.vinxi`, `.playwright-mcp` |
 | `robot` | `chatmodes` |
+| `coverage` | `playwright-report`, `test-results`, `htmlcov` |
+| `docs` | `adr`, `adrs`, `rfc`, `rfcs`, `runbooks` |
 
 ### ファイル
 
@@ -46,13 +48,15 @@
 | --- | --- |
 | `test-ts` | `*.{mock,mocks,fixture,fixtures,stub,fake,e2e}.{ts,mts,cts}` |
 | `test-js` | `*.{mock,mocks,fixture,fixtures,stub,fake,e2e}.{js,mjs,cjs}` |
-| `test-jsx` | `*.mock.tsx`, `*.mock.jsx`, `*.e2e.tsx`, `*.e2e.jsx` |
+| `test-jsx` | `*.{mock,mocks,fixture,fixtures,stub,fake,e2e}.{tsx,jsx}` |
 | `console` | `.blerc` |
 | `claude` | `.claudeignore` |
+| `gemini-ai` | `.geminiignore` |
 | `agent` | `*.agent.md`（GitHub Copilot のカスタムエージェント）、`*.chatmode.md`（その旧形式） |
-| `url` | `*.lnk` |
-| `installation` | `*.iss` |
+| `url` | `*.lnk`, `*.webloc` |
+| `installation` | `*.iss`, `*.msix`, `*.appx` |
 | `python-misc` | `*.mako` |
+| `database` | `*.duckdb` |
 
 ### 色違いの専用アイコン
 
