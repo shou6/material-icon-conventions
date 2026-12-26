@@ -2,7 +2,7 @@
   "name": "material-icon-conventions",
   "displayName": "Material Icon Conventions",
   "description": "%description%",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "publisher": "shou6",
   "license": "MIT",
   "icon": "resources/icon.png",
